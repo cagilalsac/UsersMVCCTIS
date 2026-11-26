@@ -4,6 +4,7 @@ using APP.Models;
 using APP.Services;
 using CORE.Authentication.Services;
 using CORE.Services;
+using CORE.Session.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +21,14 @@ builder.Services.AddScoped<IService<StatusRequest, StatusResponse>, StatusServic
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICookieAuthService, CookieAuthService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+});
+
+builder.Services.AddScoped<SessionService>();
+builder.Services.AddScoped<UserSessionService>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -52,6 +61,8 @@ app.UseRouting();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+app.UseSession();
 
 app.MapControllerRoute(
     name: "default",

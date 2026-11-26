@@ -4,7 +4,7 @@
 @* Model namespace using directive should be added to _ViewImports.cshtml. *@
 
 @{
-    var containerDivClass = "container"; // "container-fluid" can be used for full width
+    var containerDivClass = "container-fluid"; // "container-fluid" can be used for full width
 }
 @{
     /*
@@ -113,13 +113,18 @@
                                 @Html.Raw(item.RoleNamesR)
                             </td>
                             <td class="text-end w-25">
-                                @if (User.IsInRole("Admin"))
+                                @if (User.Identity.IsAuthenticated)
                                 {
-                                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                    <a asp-action="Add" asp-controller="UserSession" asp-route-userId="@item.Id">Add to Temp Users</a>
                                     @:&nbsp;|&nbsp;
-                                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
-                                    @:&nbsp;|&nbsp;
-                                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                        @:&nbsp;|&nbsp;
+                                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                        @:&nbsp;|&nbsp;
+                                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                                    }
                                 }
                             </td>
 				        </tr>
